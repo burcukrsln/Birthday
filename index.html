@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday Ben</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        width: 100%;
+        height: 100vh;
+
+        overflow: hidden;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        background:
+          radial-gradient(circle at top, #f15898a4 0%, transparent 35%),
+          radial-gradient(circle at bottom, #9b0b3b96 0%, transparent 35%),
+          linear-gradient(135deg, #120014, #1d0027, #09000d);
+
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+
+        color: white;
+      }
+
+      /* BACKGROUND */
+
+      .background {
+        position: fixed;
+        inset: 0;
+
+        overflow: hidden;
+
+        z-index: 1;
+      }
+
+      /* STARS */
+
+      .star {
+        position: absolute;
+
+        width: 2px;
+        height: 2px;
+
+        border-radius: 50%;
+
+        background: white;
+
+        animation: twinkle 3s infinite alternate;
+      }
+
+      @keyframes twinkle {
+        from {
+          opacity: 0.2;
+        }
+
+        to {
+          opacity: 1;
+          transform: scale(2);
+        }
+      }
+
+      /* LIGHTS */
+
+      .light {
+        position: absolute;
+
+        width: 8px;
+        height: 8px;
+
+        border-radius: 50%;
+
+        background: rgba(255, 255, 255, 0.8);
+
+        filter: blur(3px);
+
+        animation: floatLight 10s linear infinite;
+      }
+
+      @keyframes floatLight {
+        from {
+          transform: translateY(100vh);
+          opacity: 0;
+        }
+
+        20% {
+          opacity: 1;
+        }
+
+        to {
+          transform: translateY(-120vh);
+          opacity: 0;
+        }
+      }
+
+      /* MAIN */
+
+      .container {
+        position: relative;
+
+        z-index: 10;
+
+        text-align: center;
+
+        width: 90%;
+        max-width: 900px;
+      }
+
+      /* BUTTON */
+
+      #startBtn {
+        padding: 20px 65px;
+
+        border: none;
+
+        border-radius: 60px;
+
+        background: linear-gradient(45deg, #a7043a, #e9137a);
+
+        color: white;
+
+        font-size: 1.2rem;
+
+        font-weight: 700;
+
+        letter-spacing: 5px;
+
+        cursor: pointer;
+
+        transition: 0.4s;
+
+        box-shadow:
+          0 0 20px #ff4f8b,
+          0 0 40px #ff4f8b;
+
+        z-index: 20;
+
+        position: relative;
+      }
+
+      #startBtn:hover {
+        transform: scale(1.08);
+
+        box-shadow:
+          0 0 40px #ff4f8b,
+          0 0 90px #ff4f8b;
+      }
+
+      /* CONTENT */
+
+      #content {
+        display: none;
+      }
+
+      /* TEXTS */
+
+      .text {
+        position: absolute;
+
+        width: 100%;
+
+        top: 50%;
+        left: 50%;
+
+        transform: translate(-50%, -50%);
+
+        font-size: 2rem;
+
+        font-weight: 300;
+
+        line-height: 3rem;
+
+        opacity: 0;
+
+        text-shadow:
+          0 0 10px rgba(255, 255, 255, 0.4),
+          0 0 25px rgba(255, 105, 180, 0.3);
+
+        animation: showText 12s forwards;
+      }
+
+      @keyframes showText {
+        0% {
+          opacity: 0;
+          transform: translate(-50%, -40%);
+          filter: blur(10px);
+        }
+
+        15% {
+          opacity: 1;
+          transform: translate(-50%, -50%);
+          filter: blur(0);
+        }
+
+        85% {
+          opacity: 1;
+        }
+
+        100% {
+          opacity: 0;
+          transform: translate(-50%, -60%);
+        }
+      }
+
+      /* FINAL */
+
+      .final {
+        font-size: 4rem;
+
+        font-weight: 700;
+
+        letter-spacing: 4px;
+
+        color: #ffe3f1;
+
+        animation:
+          finalShow 6s forwards,
+          glow 2s infinite alternate;
+
+        opacity: 0;
+      }
+
+      @keyframes finalShow {
+        from {
+          opacity: 0;
+          transform: translate(-50%, -50%) scale(0.5);
+          filter: blur(15px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1);
+          filter: blur(0);
+        }
+      }
+
+      @keyframes glow {
+        from {
+          text-shadow:
+            0 0 10px white,
+            0 0 30px #ff9fcf;
+        }
+
+        to {
+          text-shadow:
+            0 0 20px white,
+            0 0 50px #ff4f8b,
+            0 0 100px #ff4f8b;
+        }
+      }
+
+      /* FIREWORKS */
+
+      .firework {
+        position: absolute;
+
+        width: 8px;
+        height: 8px;
+
+        border-radius: 50%;
+
+        animation: explode 2s ease-out forwards;
+      }
+
+      @keyframes explode {
+        from {
+          transform: scale(0);
+          opacity: 1;
+        }
+
+        to {
+          transform: scale(20);
+          opacity: 0;
+        }
+      }
+
+      /* MOBILE */
+
+      @media (max-width: 768px) {
+        .text {
+          font-size: 1.2rem;
+          line-height: 2rem;
+        }
+
+        .final {
+          font-size: 2rem;
+        }
+
+        #startBtn {
+          font-size: 1rem;
+          padding: 18px 40px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="background" id="background"></div>
+
+    <div class="container">
+      <button id="startBtn">KLICK 🎂</button>
+
+      <div id="content">
+        <div class="text" style="animation-delay: 0s">
+          In deinem neuen Lebensjahr ✨
+        </div>
+
+        <div class="text" style="animation-delay: 14s">
+          sollen keine halben Dinge bleiben,
+
+          <br />
+          sondern Menschen, die wirklich da sind.🕯️
+        </div>
+
+        <div class="text" style="animation-delay: 28s">
+          Wenn dein Herz bisher immer den Unmöglichkeiten gefolgt ist,
+
+          <br />
+          dann sollen diesmal Wege erscheinen,
+          <br />
+          die dir guttun.🌷
+        </div>
+
+        <div class="text" style="animation-delay: 42s">
+          Musst du dich für niemanden mehr selbst aufgeben.
+
+          <br />
+          Und niemand soll dich lieben,
+
+          <br />
+          indem er dich kleiner macht.💞
+        </div>
+
+        <div class="text" style="animation-delay: 56s">
+          Manche Abschiede sollen endlich in der Vergangenheit bleiben.
+
+          <br />
+          Manche Enttäuschungen auch. ✨
+        </div>
+
+        <div class="text" style="animation-delay: 70s">
+          Dieses Jahr soll eines sein, <br />
+          in dem du sagst: „Hauptsache, ich bin gesund“<br />
+          und wieder neu anfangen kannst. 🌙
+        </div>
+
+        <div class="text" style="animation-delay: 84s">
+          Möge dein Lächeln nie müde werden
+          <br />
+          und deine Hoffnung niemals verschwinden.
+
+          <br />Und das Leben soll dich zum ersten Mal genau dort umarmen,
+
+          <br />
+          wo du es dir immer gewünscht hast. 🕊️
+        </div>
+
+        <div class="text final" style="animation-delay: 100s">
+          ALLES GUTE ZUM
+          <br />
+          <br />
+
+          GEBURTSTAG
+
+          <br />
+          <br />
+          ❤️❤️❤️ BEN ❤️❤️❤️
+        </div>
+      </div>
+    </div>
+
+    <!-- MUSIC -->
+    <audio id="music">
+      <source src="music.mp3" type="audio/mpeg" />
+    </audio>
+
+    <script>
+      /* BUTTON */
+
+      const startBtn = document.getElementById("startBtn");
+      const content = document.getElementById("content");
+      const music = document.getElementById("music");
+
+      startBtn.addEventListener("click", () => {
+        startBtn.style.display = "none";
+
+        content.style.display = "block";
+
+        music.play();
+
+        startFireworks();
+      });
+
+      /* STARS */
+
+      const background = document.getElementById("background");
+
+      for (let i = 0; i < 300; i++) {
+        const star = document.createElement("div");
+
+        star.classList.add("star");
+
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
+
+        star.style.animationDuration = Math.random() * 3 + 2 + "s";
+
+        background.appendChild(star);
+      }
+
+      /* LIGHTS */
+
+      for (let i = 0; i < 40; i++) {
+        const light = document.createElement("div");
+
+        light.classList.add("light");
+
+        light.style.left = Math.random() * 100 + "%";
+
+        light.style.animationDuration = Math.random() * 8 + 6 + "s";
+
+        background.appendChild(light);
+      }
+
+      /* FIREWORKS */
+
+      function startFireworks() {
+        setInterval(() => {
+          const firework = document.createElement("div");
+
+          firework.classList.add("firework");
+
+          firework.style.left = Math.random() * 100 + "%";
+          firework.style.top = Math.random() * 70 + "%";
+
+          firework.style.background = `hsl(${Math.random() * 360},100%,70%)`;
+
+          document.body.appendChild(firework);
+
+          setTimeout(() => {
+            firework.remove();
+          }, 2000);
+        }, 300);
+      }
+    </script>
+  </body>
+</html>
